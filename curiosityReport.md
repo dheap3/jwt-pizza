@@ -57,7 +57,7 @@ This extension is easy to install and overlays on top of the page identifiable i
 I applied the Accessibe tool to JWT pizza to test it. All you need to do is click on the button and mess with the settings. Something I learned from testing the tool was that it only changes things on the client's side. I thought this could apply changes, but I quickly realized that because it isn't changing the source code it is all caching and cookies from the browser side to remember my accessibility preferences. It provides lots of options and would help people to use my site without me changing things, but that puts more on the user. It feels a lot more like a quick fix than a permanent solution.
 
 1. add the following line of code to your base index.html
-   - <script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init(); }; h.appendChild(s); })(); </script> 
+   - ```<script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init(); }; h.appendChild(s); })(); </script> ```
 2. click on the blue guy in the bottom right corner on the new site
 3. edit the options to your liking
 
