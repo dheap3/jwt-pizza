@@ -23,14 +23,6 @@ Powermapper does a great job at putting everything into one click. True automati
 
 <img width="888" height="280" alt="image" src="https://github.com/user-attachments/assets/09c8339b-c57d-41dd-aca4-00aa7c0c4aea" />
 
-- HTML for issues like broken links, spelling mistakes and accessibility issues
-- CSS for styling issues like poor text contrast and incompatible CSS properties
-- Images for issues like corrupt images and flashing GIFs that trigger seizures
-- JavaScript to apply DOM changes to find problems created by scripting
-- PDF for broken links, untagged content and missing ALT text
-- Office documents for broken links
-- Media to find movies or audio that interfere with screen readers
-
 Their pay model is also nice, allowing you to buy the desktop app through a one time license instead of a subscription. This also allows universities or companies or governments with sensitive information can run the software in a secure, controlled environment without accessing the cloud.
 
 ### Accessibe Widget
