@@ -2,7 +2,7 @@
 
 ---
 
-## Why I"m interested
+## Why I'm interested
 
 I got a BYU job where I became the accessibility specialist and was supposed to check accessibility for BYU's websites. I did it all by hand and made websites and all the files on them accessible for those with accessibility needs. As I did it all by hand I was wondering if it could be automated or what processes could be streamlined. I got a different job and never got to explore the possibilities of automated accessibility testing! This was my chance to explore the automation of the process.
 
@@ -65,7 +65,7 @@ This extension is easy to install and overlays on top of the page identifiable i
 I applied the Accessibe tool to JWT pizza to test it. All you need to do is click on the button and mess with the settings. Something I learned from testing the tool was that it only changes things on the client's side. I thought this could apply changes, but I quickly realized that because it isn't changing the source code it is all caching and cookies from the browser side to remember my accessibility preferences. It provides lots of options and would help people to use my site without me changing things, but that puts more on the user. It feels a lot more like a quick fix than a permanent solution.
 
 1. add the following line of code to your base index.html
-   - asf
+   - <script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init(); }; h.appendChild(s); })(); </script> 
 2. click on the blue guy in the bottom right corner on the new site
 3. edit the options to your liking
 
@@ -73,9 +73,16 @@ I applied the Accessibe tool to JWT pizza to test it. All you need to do is clic
 
 I also tried the WAVE evaluation tool, a Chrome extension that analyzes the page's aria elements, colors, and other accessibility features. Overall it makes the page feel really cluttered by adding all the elements in the middle. It's helpful for seeing what's wrong and seeing what rule it's breaking, but it mostly just gives you a list instead of suggesting ways to fix it. If you are looking for state of the art automated testing, then this isn't the tool. It also seemed to mess with the styling and some of the colors on the page even though styles was turned on.
 
+1. install the extension from the extension store
+2. enable it from the browser bar
+3. analyze the results given
 <img width="1887" height="977" alt="image" src="https://github.com/user-attachments/assets/dd5afaea-f2b1-4dd8-a608-bef57567b074" />
 
 I tried one more tool that I didn't write about because it's an existing tool and doesn't support automation. Google's lighthouse developer tool analyzes the page and tells you how fast it loads and tests basic accessibility too. It took a few clicks to get to and only analyzed one page, taking about 30 seconds. It was hard to use and doesn't seem like the state of the art technology that I was hoping for in automated accessibility testing.
+
+1. right click and inspect the web page
+2. go to the top and find lighthouse under the tools
+3. pick the options and analyze the page (run the tool)
 
 <img width="1905" height="940" alt="Screenshot 2026-11-30 230850" src="https://github.com/user-attachments/assets/18d10322-85a4-4439-8803-088cfec7ef02" />
 
