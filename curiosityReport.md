@@ -12,7 +12,7 @@ For the general population, you do what you want on a website and leave. There a
 
 ## Experimentation
 
-So there are a few tools out there that I already know about so I was researching ones that I didn't already know about and ones that work with AI to automate things. Here's 2 I looked at
+There are a few tools out there that I already know about so I was researching ones that I didn't already know about and ones that work with AI to automate things. Here's 2 I looked at
 
 - https://www.powermapper.com/products/mapper/
 - https://accessibe.com/
