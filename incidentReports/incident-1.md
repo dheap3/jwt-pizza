@@ -1,4 +1,4 @@
-# Incident: YYYY-MM-DD HH-mm-ss
+# Incident: 2026-12-02 11:39:21
 
 ## Summary
 
@@ -6,13 +6,9 @@
 > Write a summary of the incident in a few sentences. Include what happened, why, the severity of the incident and how long the impact lasted.
 
 ```md
-**EXAMPLE**:
+Between 11:39 and 11:47 on 12/02/26 all users encountered an error where pizza orders were unfulfilled. An outage at the pizza factory started at 11:39. We can only assume they were getting a nicer pizza oven because we really want more pizza.
 
-Between the hour of {time range of incident, e.g. 15:45 and 16:35} on {DATE}, {NUMBER} users encountered {EVENT SYMPTOMS}. The event was triggered by a {CHANGE} at {TIME OF CHANGE THAT CAUSED THE EVENT}. The {CHANGE} contained {DESCRIPTION OF OR REASON FOR THE CHANGE, such as a change in code to update a system}.
-
-A bug in this code caused {DESCRIPTION OF THE PROBLEM}. The event was detected by {MONITORING SYSTEM}. The team started working on the event by {RESOLUTION ACTIONS TAKEN}. This {SEVERITY LEVEL} incident affected {X%} of users.
-
-There was further impact as noted by {e.g. NUMBER OF SUPPORT TICKETS SUBMITTED, SOCIAL MEDIA MENTIONS, CALLS TO ACCOUNT MANAGERS} were raised in relation to this incident.
+This factory outage caused no pizzas to be able to be delivered. When detected by a developer inspecting the Grafana http logs, he immediately figured out how widespread of an issue it was, noticing orders not going through. As he found the chaos monkey response endpoint being hit he was able to find the URL in the response from the http request and visit the link. This allowed the new pizza oven to get going.
 ```
 
 ## Detection
@@ -21,13 +17,9 @@ There was further impact as noted by {e.g. NUMBER OF SUPPORT TICKETS SUBMITTED, 
 > When did the team detect the incident? How did they know it was happening? How could we improve time-to-detection? Consider: How would we have cut that time by half?
 
 ```md
-**EXAMPLE**:
+The incident should have been detected when HTTP requests/minute detected chaos monkey and unfulfilled pizza orders and David Heap was emailed, or when a spike in creation failed was detected, emailing David Heap. Instead it was detected by a developer managing alerts during his lunch break. He did not have proper alerts in place for creation failures or the abnormal about of errors in the logs.
 
-This incident was detected when the {ALERT TYPE} was triggered and {TEAM/PERSON} were paged.
-
-Next, {SECONDARY PERSON} was paged, because {FIRST PERSON} didn't own the service writing to the disk, delaying the response by {XX MINUTES/HOURS}.
-
-{DESCRIBE THE IMPROVEMENT} will be set up by {TEAM OWNER OF THE IMPROVEMENT} so that {EXPECTED IMPROVEMENT}.
+New alerts for creation failures and for an abnormal about of log errors will be set up by David Heap so that future errors will be detected when developers are away.
 ```
 
 ## Impact
