@@ -92,9 +92,7 @@ While online at 11:38, David saw the server errors and unfulfilled requests at 1
 > Note the final root cause of the incident, the thing identified that needs to change in order to prevent this class of incident from happening again.
 
 ```md
-**EXAMPLE**:
-
-A bug in connection pool handling led to leaked connections under failure conditions, combined with lack of visibility into connection state.
+35 unknown user login attempts happened returning 404s. This happened at the same time that other orders started failing. The oven seemed to fill up anyways in the pizza factory, saying it was full after the chaos was fixed. These 3 factors at once could have brought down the factory, though the orders were failing before the factory said the oven was full. In fact it was only after the factory came up that I received the oven full error log. After that the requests seemed to work again. If the factory became overloaded with orders that it couldn't fulfill through unauthorized attempts to order pizza it could easily go down. In order to prevent this we could do some penetration tests at JWT Pizza and make sure our backend won't allow that to happen in the requests to the factory. We could also set up a backup temporary factory that can make pizzas while the old factory does a restart to be able to manage the load again. I would also like to make the alerts more descriptive and make sure that I am looking for the correct failures to be alerted on.
 ```
 
 ## Resolution
@@ -104,11 +102,7 @@ A bug in connection pool handling led to leaked connections under failure condit
 > Depending on the scenario, consider these questions: How could you improve time to mitigation? How could you have cut that time by half?
 
 ```md
-**EXAMPLE**:
-By Increasing the size of the BuildEng EC3 ASG to increase the number of nodes available to support the workload and reduce the likelihood of scheduling on oversubscribed nodes
-
-Disabled the Escalator autoscaler to prevent the cluster from aggressively scaling-down
-Reverting the Build Engineering scheduler to the previous version.
+By going straight to the logs and finding the error level data I was able to resolve this quickly. I knew where to look at some of the verbose requests and responses that would tell me what was happening. I feel like I was lucky on this and could have easily missed the chaos. I could improve response time in the future by making sure my alerts are looking for the correct failures, contain a description in the email I received of what it detected, and making sure I'm not polluting my email with latency notifications.
 ```
 
 ## Prevention
@@ -117,9 +111,7 @@ Reverting the Build Engineering scheduler to the previous version.
 > Now that you know the root cause, can you look back and see any other incidents that could have the same root cause? If yes, note what mitigation was attempted in those incidents and ask why this incident occurred again.
 
 ```md
-**EXAMPLE**:
-
-This same root cause resulted in incidents HOT-13432, HOT-14932 and HOT-19452.
+This seems like the first time it's happened, but this could have been prevented by better testing of the system up front before it was deployed. Backup plans and security holes could have been established and found so that the system won't break when used incorrectly.
 ```
 
 ## Action items
@@ -128,9 +120,9 @@ This same root cause resulted in incidents HOT-13432, HOT-14932 and HOT-19452.
 > Describe the corrective action ordered to prevent this class of incident in the future. Note who is responsible and when they have to complete the work and where that work is being tracked.
 
 ```md
-**EXAMPLE**:
+1. Set up alerts to be more specific, avoiding too many alerts for fake traffic that is hitting the system
+2. Do penetration testing before deploying to production
+3. Set up a way to roll back to a previous version should the current one go down
 
-1. Manual auto-scaling rate limit put in place temporarily to limit failures
-1. Unit test and re-introduction of job rate limiting
-1. Introduction of a secondary mechanism to collect distributed rate information across cluster to guide scaling effects
+These will be done by the penetration testing partner request deadline on 12/5 so that the site can be attacked and I will be notified.
 ```
