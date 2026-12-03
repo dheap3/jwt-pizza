@@ -30,11 +30,11 @@ New alerts for creation failures and for an abnormal about of log errors will be
 ```md
 **EXAMPLE**:
 
-For {XXhrs XX minutes} between {XX:XX UTC and XX:XX UTC} on {MM/DD/YY}, {SUMMARY OF INCIDENT} our users experienced this incident.
+For 8 minutes between 11:39 and 11:47  on 12/02/26, the JWT Pizza factory was down.
 
-This incident affected {XX} customers (X% OF {SYSTEM OR SERVICE} USERS), who experienced {DESCRIPTION OF SYMPTOMS}.
+This incident affected 9 customers 100% of JWT Pizza users, who experienced unfulfilled orders.
 
-{XX NUMBER OF SUPPORT TICKETS AND XX NUMBER OF SOCIAL MEDIA POSTS} were submitted.
+0 support tickets and 0 social media posts were submitted.
 ```
 
 ## Timeline
@@ -44,23 +44,32 @@ This incident affected {XX} customers (X% OF {SYSTEM OR SERVICE} USERS), who exp
 > Include any notable lead-up events, any starts of activity, the first known impact, and escalations. Note any decisions or changed made, and when the incident ended, along with any post-impact events of note.
 
 ```md
-**EXAMPLE**:
-
 All times are UTC.
-
-- _11:48_ - K8S 1.9 upgrade of control plane is finished
-- _12:46_ - Upgrade to V1.9 completed, including cluster-auto scaler and the BuildEng scheduler instance
-- _14:20_ - Build Engineering reports a problem to the KITT Disturbed
-- _14:27_ - KITT Disturbed starts investigating failures of a specific EC2 instance (ip-203-153-8-204)
-- _14:42_ - KITT Disturbed cordons the node
-- _14:49_ - BuildEng reports the problem as affecting more than just one node. 86 instances of the problem show failures are more systemic
-- _15:00_ - KITT Disturbed suggests switching to the standard scheduler
-- _15:34_ - BuildEng reports 200 pods failed
-- _16:00_ - BuildEng kills all failed builds with OutOfCpu reports
-- _16:13_ - BuildEng reports the failures are consistently recurring with new builds and were not just transient.
-- _16:30_ - KITT recognize the failures as an incident and run it as an incident.
-- _16:36_ - KITT disable the Escalator autoscaler to prevent the autoscaler from removing compute to alleviate the problem.
-- _16:40_ - KITT confirms ASG is stable, cluster load is normal and customer impact resolved.
+- _11:39_ - Chaos monkey attacked the factory
+- _11:39_ - User experienced an unfulfilled order
+- _11:40_ - Chaos monkey attacked the factory
+- _11:40_ - User experienced an unfulfilled order
+- _11:41:06_ - Chaos monkey attacked the factory
+- _11:41:06_ - User experienced an unfulfilled order
+- _11:41:58_ - Chaos monkey attacked the factory
+- _11:41:58_ - User experienced an unfulfilled order
+- _11:41:59_ - Chaos monkey attacked the factory
+- _11:41:59_ - User experienced an unfulfilled order
+- _11:42_ - Chaos monkey attacked the factory
+- _11:42_ - User experienced an unfulfilled order
+- _11:43_ - Chaos monkey attacked the factory
+- _11:43_ - User experienced an unfulfilled order
+- _11:44_ - Chaos monkey attacked the factory
+- _11:44_ - User experienced an unfulfilled order
+- _11:45_ - Chaos monkey attacked the factory
+- _11:45_ - User experienced an unfulfilled order
+- _11:46_ - Chaos monkey attacked the factory
+- _11:47_ - User experienced an unfulfilled order
+- _11:47:02_ - Chaos monkey attacked the factory
+- _11:47:02_ - User experienced an unfulfilled order
+- _11:47:14_ - Chaos monkey attacked the factory
+- _11:47:14_ - User experienced an unfulfilled order
+- _11:48_ - Factory link clicked, returns to normal
 ```
 
 ## Response
@@ -71,9 +80,10 @@ All times are UTC.
 ```md
 **EXAMPLE**:
 
-After receiving a page at {XX:XX UTC}, {ON-CALL ENGINEER} came online at {XX:XX UTC} in {SYSTEM WHERE INCIDENT INFO IS CAPTURED}.
+*Note*
+Originally I realized that the fake traffic wasn't running while my laptop was closed in my backpack so I started it back up during lunch and left it open while I ate.
 
-This engineer did not have a background in the {AFFECTED SYSTEM} so a second alert was sent at {XX:XX UTC} to {ESCALATIONS ON-CALL ENGINEER} into the who came into the room at {XX:XX UTC}.
+While online at 11:38, David saw the server errors and unfulfilled requests at 11:46 in HTTP Logs. After confirming that the orders were failing in the Pizzas Purchased Creation Failed metric he found the log messages to confirm the request and response data. At 11:48 he found the link to fix the factory and promptly did so.
 ```
 
 ## Root cause
