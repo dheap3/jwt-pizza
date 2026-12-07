@@ -3,15 +3,15 @@
 **David Heap and Michelle Sweeney**
 
 ## Self Attack
-*David Heap*
+### David Heap
 Unfortunately I was not able to harden my application despite finding security flaws before the scheduled time. Maybe it will make it easier on Michelle, but I'm going to do my best to attack hers.
 
-*Michelle Sweeney*
+### Michelle Sweeney
 
 ---
 
 ## Peer Attack
-*David Heap*
+### David Heap
 **Target:** `https://pizza.cybertron.click/`
 **Date:** 12/7/26
 
